@@ -4,8 +4,8 @@
 #![no_main]
 
 use core::panic::PanicInfo;
-use unnamedOS::{QemuExitCode, exit_qemu};
-use unnamedOS::{serial_print, serial_println};
+use x86_kernel::{QemuExitCode, exit_qemu};
+use x86_kernel::{serial_print, serial_println};
 
 #[unsafe(no_mangle)]
 pub extern "C" fn _start() -> ! {

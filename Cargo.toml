@@ -1,6 +1,6 @@
 [package]
 edition = "2024"
-name = "unnamedOS"
+name = "x86_kernel"
 version = "0.0.4"
 
 [dependencies]
@@ -16,7 +16,7 @@ version = "1.5"
 
 [[bin]]
 bench = false
-name = "unnamedOS"
+name = "x86_kernel"
 test = true
 
 [package.metadata.bootimage]

@@ -6,7 +6,7 @@ json-target-spec = true
 # panic-abort-tests = true
 
 [build]
-target = "x86_64-unnamedOS.json"
+target = "x86_64-x86_kernel.json"
 
 [target.'cfg(target_os = "none")']
 runner = "bootimage runner"

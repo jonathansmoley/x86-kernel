@@ -1,4 +1,4 @@
-# unnamedOS
+# x86_kernel
 
 This is a learning exercise to aquire a deeper understanding of OS essentials.
 
@@ -10,7 +10,7 @@ To start, devs will jump through stages in the phil-opp/blog_os guideline:
   * [x] testing
 * Interrupts
   * [x] CPU Exceptions
-  * [ ] Double Faults
+  * [x] Double Faults
   * [ ] Hardware Interrupts
 * Memory Management
   * [ ] Paging
@@ -18,4 +18,3 @@ To start, devs will jump through stages in the phil-opp/blog_os guideline:
   * [ ] Allocator Additions
 * Multitasking
   * [ ] Async/Await
- 
