@@ -32,16 +32,11 @@ pub extern "C" fn _start() -> ! {
 
     x86_kernel::init();
 
-    // trigger a page fault
-    unsafe {
-        *(0xdeadbeef as *mut u8) = 42;
-    }
-
     #[cfg(test)]
     test_main();
 
     println!("It didn't crash!");
-    loop {}
+    x86_kernel::hlt_loop();
 }
 
 // called on panic
@@ -49,7 +44,7 @@ pub extern "C" fn _start() -> ! {
 #[panic_handler]
 fn panic(info: &PanicInfo) -> ! {
     println!("{}", info);
-    loop {}
+    x86_kernel::hlt_loop();
 }
 
 #[cfg(test)]

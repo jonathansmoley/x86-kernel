@@ -11,7 +11,7 @@ To start, devs will jump through stages in the phil-opp/blog_os guideline:
 * Interrupts
   * [x] CPU Exceptions
   * [x] Double Faults
-  * [ ] Hardware Interrupts
+  * [x] Hardware Interrupts
 * Memory Management
   * [ ] Paging
   * [ ] Heap Allocation
