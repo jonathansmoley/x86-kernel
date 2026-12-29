@@ -3,11 +3,11 @@
 #![no_std] // don't link Rust std lib
 #![no_main] // disable all Rust entry points
 #![feature(custom_test_frameworks)]
-#![test_runner(unnamedOS::test_runner)]
+#![test_runner(x86_kernel::test_runner)]
 #![reexport_test_harness_main = "test_main"]
 
 use core::panic::PanicInfo;
-use unnamedOS::println;
+use x86_kernel::println;
 
 /**
  * entry point to program, default for most systems
@@ -30,21 +30,30 @@ use unnamedOS::println;
 pub extern "C" fn _start() -> ! {
     println!("Hello World{}", "!");
 
+    x86_kernel::init();
+
     #[cfg(test)]
     test_main();
 
-    loop {}
+    println!("It didn't crash!");
+    x86_kernel::hlt_loop();
 }
 
+// called on panic
 #[cfg(not(test))]
 #[panic_handler]
 fn panic(info: &PanicInfo) -> ! {
     println!("{}", info);
-    loop {}
+    x86_kernel::hlt_loop();
 }
 
 #[cfg(test)]
 #[panic_handler]
 fn panic(info: &PanicInfo) -> ! {
-    unnamedOS::test_panic_handler(info)
+    x86_kernel::test_panic_handler(info)
+}
+
+#[test_case]
+fn trivial_assertion() {
+    assert_eq!(1, 1);
 }

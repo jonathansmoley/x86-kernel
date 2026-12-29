@@ -3,11 +3,11 @@
 #![no_std]
 #![no_main]
 #![feature(custom_test_frameworks)]
-#![test_runner(unnamedOS::test_runner)]
+#![test_runner(x86_kernel::test_runner)]
 #![reexport_test_harness_main = "test_main"]
 
 use core::panic::PanicInfo;
-use unnamedOS::println;
+use x86_kernel::println;
 
 #[unsafe(no_mangle)]
 pub extern "C" fn _start() -> ! {
@@ -18,7 +18,7 @@ pub extern "C" fn _start() -> ! {
 
 #[panic_handler]
 fn panic(info: &PanicInfo) -> ! {
-    unnamedOS::test_panic_handler(info)
+    x86_kernel::test_panic_handler(info)
 }
 
 #[test_case]
